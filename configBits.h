@@ -1,4 +1,7 @@
-/// Configuration Bits---------------------------
+/**
+ * @file configBits.h
+ * @brief contains the configuration bits for the dsPIC33FJ64MC804
+*/
 
 // FBS
 #pragma config BWRP = WRPROTECT_OFF // Boot Segment Write Protect (Boot Segment may be written)

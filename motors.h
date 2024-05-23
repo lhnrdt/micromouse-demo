@@ -1,0 +1,26 @@
+/**
+ * @file hbridge.h
+ * @brief This file contains the functions to control the motors/H-Bridge
+*/
+#ifndef HBRIGDE_H
+#define HBRIGDE_H
+
+/**
+ * @brief Sets the power for motor 1.
+ *
+ * This function sets the power for motor 1 and sets the PWM duty cycle
+ *
+ * @param powerInPercent A value between -1.0 and 1.0.
+ */
+void motors_setMotorLeft(float powerInPercent);
+
+/**
+ * @brief Sets the power for motor 2.
+ *
+ * This function sets the power for motor 2 and sets the PWM duty cycle
+ *
+ * @param powerInPercent A value between -1.0 and 1.0.
+ */
+void motors_setMotorRight(float powerInPercent);
+
+#endif /* HBRIGDE_H */
