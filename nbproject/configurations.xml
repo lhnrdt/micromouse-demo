@@ -54,7 +54,7 @@
       <compileType>
         <linkerTool>
           <linkerLibItems>
-            <linkerLibFileItem>../micromouse-work/micromouse-library/dist/build_libs/production/micromouse-library.a</linkerLibFileItem>
+            <linkerLibFileItem>lib/micromouse-library.a</linkerLibFileItem>
           </linkerLibItems>
         </linkerTool>
         <archiverTool>
@@ -1304,6 +1304,8 @@
         <property key="memories.programmemory" value="true"/>
         <property key="memories.programmemory.ranges" value="0-abff"/>
         <property key="poweroptions.powerenable" value="false"/>
+        <property key="programmerToGoFilePath"
+                  value="C:/Users/johan/dev/micromouse-demo.X/debug/default/micromouse-demo_ptg"/>
         <property key="programmerToGoImageName" value="micromouse-demo_ptg"/>
         <property key="programoptions.donoteraseauxmem" value="false"/>
         <property key="programoptions.eraseb4program" value="true"/>
