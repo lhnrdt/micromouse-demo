@@ -95,7 +95,7 @@ int main()
     boot_setup();
 
     // init UART
-    UART_setup();
+    UART_setup(115200);
 
     // test timers
     timers_initTimerInMS(1, 30);

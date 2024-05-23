@@ -17,7 +17,7 @@
 /**
  * @brief Initializes UART1 for communication with the PC, must be called once before using any other UART functions
  */
-void UART_setup(void);
+void UART_setup(unsigned long baudRate);
 
 /**
  * @brief This function puts the data string to be transmitted into the transmit buffer (till NULL character)
