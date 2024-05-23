@@ -94,7 +94,7 @@ int main()
     // initializes the peripherals
     boot_setup();
 
-    // Test UART
+    // init UART
     UART_setup();
 
     // test timers
