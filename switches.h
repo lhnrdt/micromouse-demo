@@ -9,17 +9,17 @@
 #include <xc.h>
 
 /**
- * @brief typedef for the switch callback function
+ * @brief typedef for the switch callback function, this functor type takes 0 arguments and returns nothing
 */
 typedef void (*SwitchCallback)(void);
 
 /**
- * @brief Registers a callback function for the SW1 interrupt
+ * @brief Registers the callback function for the SW1 interrupt
  */
 void switches_registerSW1Callback(SwitchCallback callback);
 
 /**
- * @brief Removes a callback function for the SW1 interrupt
+ * @brief Removes the callback function for the SW1 interrupt
  */
 void switches_removeSW1Callback(SwitchCallback callback);
 

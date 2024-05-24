@@ -14,7 +14,7 @@
 void boot_setup(void);
 
 /**
- * Resets the system
+ * Resets the system, waits for UART TX buffer to clear before resetting the device (resetting is equivalent to pressing the reset buttons)
  */
 void boot_reset(void);
 

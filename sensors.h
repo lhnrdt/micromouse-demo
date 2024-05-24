@@ -9,8 +9,8 @@
 #include <stdint.h>
 
 /**
- * @brief Converts the sensor reading to distance in mm, clamp to 150mm
- * @param value12Bit The sensor reading
+ * @brief Converts the sensor reading to distance in mm, clamped to 150mm
+ * @param value12Bit The sensor reading (0-4095)
  * @return The distance in mm
  */
 uint8_t sensors_to_distance_mm(unsigned int value12Bit);

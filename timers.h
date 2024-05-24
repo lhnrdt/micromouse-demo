@@ -21,7 +21,7 @@ typedef int (*TimerCallback)(void);
 void timers_registerTimerCallback(size_t timerNumber, TimerCallback callback);
 
 /**
- * Clears all registered callbacks for the Timer
+ * Clears the registered callbacks for the Timer
  * @param timerNumber timer number between 1 and 3 (timers 4 and 5 are reserved for global timekeeping)
  */
 void timers_clearTimerCallback(size_t timerNumber);
@@ -41,7 +41,7 @@ void timers_stopTimer(size_t timerNumber);
 /**
  * Initializes a timer with a time in milliseconds
  * @param timerNumber timer number between 1 and 3 (timers 4 and 5 are reserved for global timekeeping)
- * @param timeInMS    time in milliseconds (must be between 1 and 500)
+ * @param timeInMS    time in milliseconds (important: must be between 1 and 500)
  */
 void timers_initTimerInMS(size_t timerNumber, unsigned int timeInMS);
 

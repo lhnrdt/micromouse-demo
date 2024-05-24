@@ -1,16 +1,16 @@
 /*
- *
  *         _
  *   /\/\ (_) ___ _ __ ___  _ __ ___   ___  _   _ ___  ___
  *  /    \| |/ __| '__/ _ \| '_ ` _ \ / _ \| | | / __|/ _ \
  * / /\/\ \ | (__| | | (_) | | | | | | (_) | |_| \__ \  __/
  * \/    \/_|\___|_|  \___/|_| |_| |_|\___/ \__,_|___/\___|
  *
- * Demo Program
+ * Example program to showcase the Micromouse API for the demo mouse.
  *
  * File:   main.c
  *
  */
+
 #include "UART.h"
 #include "boot.h"
 #include "configBits.h"
@@ -25,19 +25,33 @@
 #include <stdio.h>
 #include <xc.h>
 
+/* EXAMPLE FUNCTIONS */
+
+/**
+ * Routine to toggle LED1 using a timer. This functions signature matches the TimerCallback typedef from the timers.h file.
+ * @return 1 to keep the timer running, if 0 is returned the timer will stop
+ */
 int toggle_led1(void)
 {
     LED1 = !LED1;
     return 1; // return 1 to keep the timer running
 }
 
+/**
+ * Routine to toggle LED2 using the button SW1. This functions signature matches the SwitchCallback typedef from the switches.h file.
+ * Returns nothing.
+ */
 void toggle_led2(void)
 {
     LED2 = !LED2;
 }
 
 /**
- * See MPLAB X Visualizer documentation for the protocol
+ * Routine to stream sensor readings over UART. This can be used to visualize the sensor readings in MPLAB Data Visualizer.
+ *
+ * Workspace file "sensor_test.dvws" can be found in this directory to setup the correct variable streamer.
+ *
+ * See MPLAB X Visualizer documentation for the protocol: MPLAB® Data Visualizer User's Guide (DS50003001) - 5.2 Stream Format
  */
 int stream_sensor_data(void)
 {
@@ -54,19 +68,22 @@ int stream_sensor_data(void)
     UART_TXFloat(encoders_getRPMRight());
     UART_TXLong(encoders_getTicksLeft());
     UART_TXLong(encoders_getTicksRight());
-    UART_TXint8(~FRAME_MARKER); // end of visualizer frame
+    UART_TXint8(~FRAME_MARKER); // end of visualizer frame (one's complement of start marker)
     return 1;                   // return 1 to keep the timer running
 }
 
-/* Prints the current time since boot in us to UART */
+/* Prints the current time since boot in ms to UART, formatted in ASCII */
 int transmit_time(void)
 {
     char timestring[20];
-    sprintf(timestring, "Time: %lu\n", globalTimer_getTimeInUS() / 1000);
+    sprintf(timestring, "Time: %lu\n", globalTimer_getTimeInUS() / 1000); // devide by 1000 to convert to ms
     UART_TXString(timestring);
     return 1;
 }
 
+/**
+ * Routine to toggle the motors using the button SW1. This functions signature matches the SwitchCallback typedef from the switches.h file.
+ */
 void toggle_motors(void)
 {
     static int running = 0;
@@ -84,6 +101,8 @@ void toggle_motors(void)
     }
 }
 
+/* MAIN FUNCTION */
+
 int main()
 {
     LED1 = LEDOFF;
@@ -91,13 +110,13 @@ int main()
     LED3 = LEDOFF;
     LED4 = LEDOFF;
 
-    // initializes the peripherals
+    // initializes the peripherals, must be called first
     boot_setup();
 
-    // init UART
+    // initializes the UART1 module with a baud rate of 115200
     UART_setup(115200);
 
-    // test timers
+    // Example timer usage
     timers_initTimerInMS(1, 30);
     timers_registerTimerCallback(1, &stream_sensor_data);
     timers_startTimer(1);
@@ -105,6 +124,7 @@ int main()
     // test switches
     switches_registerSW1Callback(&toggle_motors);
 
+    // infinite loop
     while (1) {}
     return 0;
 }

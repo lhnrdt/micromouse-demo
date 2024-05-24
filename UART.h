@@ -11,11 +11,12 @@
 #include <stdint.h>
 #include <xc.h> // include processor files - each processor file is guarded.
 
-#define UART_BAUD_RATE 115200 // Baud rate for UART1 [bytes/s]
 #define FRAME_MARKER 0x03     // arbitrary value (end marker will be the one's complement of this value)
 
 /**
  * @brief Initializes UART1 for communication with the PC, must be called once before using any other UART functions
+ * 
+ * @param baudRate The baud rate to be used for UART1
  */
 void UART_setup(unsigned long baudRate);
 
@@ -25,12 +26,12 @@ void UART_setup(unsigned long baudRate);
 void UART_TXString(char *buffer);
 
 /**
- * @brief Transmit a byte through UART1
+ * @brief Transmit an 8bit signed integer through UART1
  */
 void UART_TXint8(int8_t byte);
 
 /**
- * @brief Sends a frame formatted as a visualizer packet
+ * @brief Sends the specified bytes surrounded by visualizer frame markers through UART
  */
 void UART_sendVisualizerPacket(int8_t *bytes, size_t len);
 
@@ -50,12 +51,12 @@ void UART_TXLong(long value);
 void UART_TXFloat(float value);
 
 /**
- * @brief Sends an int value through UART1
+ * @brief Sends a 16bit signed int value through UART1
  */
 void UART_TXInt(int value);
 
 /**
- * @brief Sends an unsigned int value through UART1
+ * @brief Sends a 16bit unsigned int value through UART1
  */
 void UART_TXUInt(unsigned int value);
 
