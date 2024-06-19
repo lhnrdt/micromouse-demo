@@ -8,8 +8,8 @@ The following things are implemented as of now:
 
 
 [encoders.h](encoders.h)
-- Read wheel angle in degrees or as "number of encoder ticks"
-- Read wheel speed in RPM
+- Read wheel angle in degrees, radians or as "number of encoder ticks"
+- Read wheel speed in RPM or rad/s
 
 [sensors.h](sensors.h)
 - Read distance sensors in mm

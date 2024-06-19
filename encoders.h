@@ -15,11 +15,11 @@ long encoders_getTicksLeft(void);
  */
 long encoders_getTicksRight(void);
 /**
- * @brief Returns the angle the left encoder has counted
+ * @brief Returns the angle the left encoder has counted in degrees 
  */
 long encoders_getAngleLeftDegrees(void);
 /**
- * @brief Returns the angle the right encoder has counted
+ * @brief Returns the angle the right encoder has counted in degrees 
  */
 long encoders_getAngleRightDegrees(void);
 /**

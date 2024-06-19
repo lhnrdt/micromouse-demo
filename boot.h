@@ -9,7 +9,7 @@
 #include <xc.h>
 
 /**
- * Calls all the setup functions for the system. (ADC, DMA, UART, Timer, etc.)
+ * Calls all the setup functions for the system. (ADC, DMA, Timer, etc.)
  */
 void boot_setup(void);
 

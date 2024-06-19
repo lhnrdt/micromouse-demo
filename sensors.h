@@ -34,19 +34,19 @@ uint8_t sensors_readFront(void);
 uint8_t sensors_readRight(void);
 
 /**
- * @brief Reads the left sensor. Max reading is 4095 (12bit)
+ * @brief Reads the left sensor. Max value is 4095 (12bit) and would correspond to 3.3V
  * @return The raw sensor reading
  */
 unsigned int sensors_readLeftRaw(void);
 
 /**
- * @brief Reads the front sensor. Max reading is 4095 (12bit)
+ * @brief Reads the front sensor. Max value is 4095 (12bit) and would correspond to 3.3V
  * @return The raw sensor reading
  */
 unsigned int sensors_readFrontRaw(void);
 
 /**
- * @brief Reads the right sensor. Max reading is 4095 (12bit)
+ * @brief Reads the right sensor. Max value is 4095 (12bit) and would correspond to 3.3V
  * @return The raw sensor reading
  */
 unsigned int sensors_readRightRaw(void);

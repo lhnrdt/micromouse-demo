@@ -4,7 +4,8 @@
  */
 #ifndef HBRIGDE_H
 #define HBRIGDE_H
-#define BATTERY_VOLTAGE 7.4 // Battery voltage [V]
+
+#define BATTERY_VOLTAGE 7.4 // Battery voltage [V] (to calculate the required PWM duty cycle to reach 6V max motor voltage)
 
 /**
  * @brief Sets the power for motor 1.
