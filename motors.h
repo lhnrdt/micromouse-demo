@@ -1,9 +1,10 @@
 /**
  * @file motors.h
  * @brief This file contains the functions to control the motors/H-Bridge
-*/
+ */
 #ifndef HBRIGDE_H
 #define HBRIGDE_H
+#define BATTERY_VOLTAGE 7.4 // Battery voltage [V]
 
 /**
  * @brief Sets the power for motor 1.
