@@ -33,11 +33,6 @@ The following things are implemented as of now:
 
 Headers provide an interface to the hardware. The API is provided as a library file ([lib/micromouse-library.a](lib/)).
 
-## Getting Started
-1. Clone the repository
-2. Open the folder as a project in MPLAB X, the [configurations.xml](nbproject/configurations.xml) should include all necessary setup.
-3. Make & Program the project to the Micromouse
-
 ## Visualizing Sensor data
 1. In MPLAB, open the MPLAB Data Viszalizer
 2. Click "Load.." and select the provided [sensor_test.dvws](sensor_test.dvws)

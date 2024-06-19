@@ -100,8 +100,8 @@ void toggle_motors(void)
     }
     else
     {
-        motors_setMotorLeft(1);
-        motors_setMotorRight(1);
+        motors_setMotorLeft(0.3);
+        motors_setMotorRight(0.3);
         running = 1;
     }
 }
