@@ -3,6 +3,7 @@ build/
 *.o
 *.hex
 *.elf
+*.zip
 
 # Ignore IDE files
 #.vscode/
