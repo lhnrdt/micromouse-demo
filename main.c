@@ -55,6 +55,7 @@ void toggle_led2(void)
  */
 int stream_sensor_data(void)
 {
+    LED1 = !LED1;
     UART_TXint8(FRAME_MARKER); // start of visualizer frame
     UART_TXint8(sensors_readFront());
     UART_TXint8(sensors_readLeft());
@@ -62,10 +63,14 @@ int stream_sensor_data(void)
     UART_TXUInt(sensors_readFrontRaw());
     UART_TXUInt(sensors_readLeftRaw());
     UART_TXUInt(sensors_readRightRaw());
-    UART_TXLong(encoders_getAngleLeft());
-    UART_TXLong(encoders_getAngleRight());
+    UART_TXLong(encoders_getAngleLeftDegrees());
+    UART_TXLong(encoders_getAngleRightDegrees());
+    UART_TXFloat(encoders_getAngleLeftRadians());
+    UART_TXFloat(encoders_getAngleRightRadians());
     UART_TXFloat(encoders_getRPMLeft());
     UART_TXFloat(encoders_getRPMRight());
+    UART_TXFloat(encoders_getRadPerSecLeft());
+    UART_TXFloat(encoders_getRadPerSecRight());
     UART_TXLong(encoders_getTicksLeft());
     UART_TXLong(encoders_getTicksRight());
     UART_TXint8(~FRAME_MARKER); // end of visualizer frame (one's complement of start marker)
@@ -95,8 +100,8 @@ void toggle_motors(void)
     }
     else
     {
-        motors_setMotorLeft(0.2);
-        motors_setMotorRight(0.2);
+        motors_setMotorLeft(1);
+        motors_setMotorRight(1);
         running = 1;
     }
 }
@@ -117,7 +122,7 @@ int main()
     UART_setup(115200);
 
     // Example timer usage
-    timers_initTimerInMS(1, 30);
+    timers_initTimerInMS(1, 50);
     timers_registerTimerCallback(1, &stream_sensor_data);
     timers_startTimer(1);
 
