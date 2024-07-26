@@ -8,6 +8,8 @@
 #include <stddef.h>
 #include <xc.h>
 
+#define SW1 PORTCbits.RC5
+
 /**
  * @brief typedef for the switch callback function, this functor type takes 0 arguments and returns nothing
 */
