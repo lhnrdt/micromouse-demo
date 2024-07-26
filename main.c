@@ -47,6 +47,22 @@ void toggle_led2(void)
 }
 
 /**
+ * Routine to toggle LED3 using the UART RX interrupt. This functions signature matches the UARTCallback typedef from the UART.h file.
+ */
+void toggle_led3(unsigned int registerContent)
+{
+    LED3 = !LED3;
+}
+
+/**
+ * Routine to toggle LED4 using the UART TX interrupt. This functions signature matches the UARTCallback typedef from the UART.h file.
+ */
+void toggle_led4(unsigned int registerContent)
+{
+    LED4 = !LED4;
+}
+
+/**
  * Routine to stream sensor readings over UART. This can be used to visualize the sensor readings in MPLAB Data Visualizer.
  *
  * Workspace file "sensor_test.dvws" can be found in this directory to setup the correct variable streamer.
@@ -122,12 +138,16 @@ int main()
     UART_setup(115200);
 
     // Example timer usage
-    timers_initTimerInMS(1, 50);
-    timers_registerTimerCallback(1, &stream_sensor_data);
+    timers_initTimerInMS(1, 419);
+    timers_registerTimerCallback(1, &transmit_time);
     timers_startTimer(1);
 
     // test switches
     switches_registerSW1Callback(&toggle_motors);
+
+    // test UART callbacks
+    UART_registerRX1Callback(&toggle_led3);
+    UART_registerTX1Callback(&toggle_led4);
 
     // infinite loop
     while (1) {}
