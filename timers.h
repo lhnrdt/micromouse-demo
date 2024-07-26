@@ -41,7 +41,9 @@ void timers_stopTimer(size_t timerNumber);
 /**
  * Initializes a timer with a time in milliseconds
  * @param timerNumber timer number between 1 and 3 (timers 4 and 5 are reserved for global timekeeping)
- * @param timeInMS    time in milliseconds (important: must be between 1 and 500)
+ * @param timeInMS    time in milliseconds (important: must be between 1 and 419)
+ * MAX_UINT16 * 1 / MIPS * MAX_PRESCALER = max time
+ * 65536 * 1 / 40,000,000 * 256 = 419.4303ms 
  */
 void timers_initTimerInMS(size_t timerNumber, unsigned int timeInMS);
 
